@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: note-anything-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/media:/app/media
+      - ./backend/chroma_db:/app/chroma_db
+      - ./backend/.env:/app/.env
+      - ./backend/note_anything.db:/app/note_anything.db
+    networks:
+      - note-anything-net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: note-anything-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    depends_on:
+      - backend
+    networks:
+      - note-anything-net
+
+volumes: {}
+
+networks:
+  note-anything-net:
+    driver: bridge

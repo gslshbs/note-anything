@@ -1,0 +1,12 @@
+fastapi==0.104.1
+uvicorn==0.24.0
+python-multipart==0.0.6
+chromadb==0.4.15
+openai==1.98.0
+langchain==0.1.0
+langchain-community==0.0.10
+langsmith==0.0.87
+requests==2.31.0
+pillow==10.1.0
+opencv-python==4.8.1.78
+python-dotenv==1.0.0
